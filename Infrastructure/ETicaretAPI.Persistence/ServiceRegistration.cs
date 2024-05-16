@@ -1,0 +1,31 @@
+﻿using Microsoft.Extensions.DependencyInjection;
+using ETicaretAPI.Persistence.Contexts;
+using Microsoft.EntityFrameworkCore;
+using ETicaretAPI.Application;
+using ETicaretAPI.Persistence.Repositories;
+
+namespace ETicaretAPI.Persistence
+{
+    public static class ServiceRegistration
+    {
+        //service registration IOC Container'ın arayüzüne bir extension fonksiyonu sağlıyor
+        //bu fonksiyon üzerinden direkt IOC Container'a datalarımızı gönderebiliyoruz.
+
+        public static void AddPersistanceService(this IServiceCollection services)
+        {
+            services.AddDbContext<ETicaretAPIDbContext>(options => options.UseSqlServer(Configuration.ConnectionString),ServiceLifetime.Singleton);
+
+            //repository ler oluşturulduktan sonra IOC Container a gönder
+            services.AddScoped<ICustomerWriteRepository, CustomerWriteRepository>();
+            services.AddScoped<ICustomerReadRepository, CustomerReadRepository>();
+            services.AddScoped<IOrderReadRepository, OrderReadRepository>();
+            services.AddScoped<IOrderWriteRepository, OrderWriteRepository>();
+            services.AddScoped<IProductReadRepository, ProductReadRepository>();
+            services.AddScoped<IProductWriteRepository, ProductWriteRepository>();
+
+            //addscope kullanılacaksa controllerda -public async Task Get()- olacak şekilde geri dönüş tipini 'Task' olarak belirtmeliyiz
+            //yoksa context nesnesi dispose edilir
+            //addsingleton da bu işlemi yapmaya gerek yok - public async void Get() - şeklinde controllera yazılmalı
+        }
+    }
+}
