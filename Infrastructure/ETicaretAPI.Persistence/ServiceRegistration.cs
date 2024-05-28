@@ -1,8 +1,10 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using ETicaretAPI.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
-using ETicaretAPI.Application;
 using ETicaretAPI.Persistence.Repositories;
+using ETicaretAPI.Application.IRepositories.ICustomer;
+using ETicaretAPI.Application.IRepositories.IOrder;
+using ETicaretAPI.Application.IRepositories.IProduct;
 
 namespace ETicaretAPI.Persistence
 {

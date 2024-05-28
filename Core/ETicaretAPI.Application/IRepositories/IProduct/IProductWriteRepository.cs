@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ETicaretAPI.Application
+namespace ETicaretAPI.Application.IRepositories.IProduct
 {
-    public interface ICustomerWriteRepository: IWriteRepository<Customer>
+    public interface IProductWriteRepository : IWriteRepository<Product>
     {
     }
 }

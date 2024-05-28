@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ETicaretAPI.Application
+namespace ETicaretAPI.Application.IRepositories.IOrder
 {
-    public interface ICustomerReadRepository: IReadRepository<Customer>
+    public interface IOrderWriteRepository : IWriteRepository<Order>
     {
     }
 }

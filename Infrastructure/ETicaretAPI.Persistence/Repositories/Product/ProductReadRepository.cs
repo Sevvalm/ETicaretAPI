@@ -1,4 +1,4 @@
-﻿using ETicaretAPI.Application;
+﻿using ETicaretAPI.Application.IRepositories.IProduct;
 using ETicaretAPI.Domain.Entities;
 using ETicaretAPI.Persistence.Contexts;
 using System;
