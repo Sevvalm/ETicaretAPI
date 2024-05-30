@@ -1,9 +1,11 @@
 ﻿using ETicaretAPI.Application.IRepositories.IProduct;
 using ETicaretAPI.Application.RequestParameters;
+using ETicaretAPI.Application.Services;
 using ETicaretAPI.Application.ViewModels.Products;
 using ETicaretAPI.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
+using System.Security.Cryptography.X509Certificates;
 
 
 namespace ETicaretAPI.API.Controllers
@@ -14,38 +16,21 @@ namespace ETicaretAPI.API.Controllers
     {
         private readonly IProductReadRepository _productReadRepository;
         private readonly IProductWriteRepository _productWriteRepository;
-        public ProductsController(IProductReadRepository productReadRepository, IProductWriteRepository productWriteRepository)
+        private readonly IWebHostEnvironment _webHostEnvironment;
+        readonly IFileService _fileService;
+
+        public ProductsController(
+            IProductReadRepository productReadRepository,
+            IProductWriteRepository productWriteRepository,
+            IWebHostEnvironment webHostEnvironment,
+            IFileService fileService)
         {
             _productReadRepository = productReadRepository;
             _productWriteRepository = productWriteRepository;
+            this._webHostEnvironment = webHostEnvironment;
+            _fileService = fileService;
         }
-        #region örnek veri ekle update asnotracking
-        //[HttpGet]
-        //public async Task Get()
-        //{
-        //    #region db'ye veri ekleme
-        //    //await _productWriteRepository.AddRangeAsync(new()
-        //    //{
-        //    //    new(){Id = Guid.NewGuid(), Name= "Product1",Price=100, CreatedDate= DateTime.Now, Stock=10 },
-        //    //    new(){Id = Guid.NewGuid(), Name= "Product2",Price=200, CreatedDate= DateTime.Now, Stock=10 },
-        //    //    new(){Id = Guid.NewGuid(), Name= "Product3",Price=300, CreatedDate= DateTime.Now, Stock=10 },
-        //    //});
-        //    //var count = await _productWriteRepository.SaveAsync();
-        //    #endregion
-        //    #region id'den veri çekip update 
-        //    // Product p = await _productReadRepository.GetByIdAsync("CE1B0CB0-10FE-4A37-A9A2-3A24D5D6D0D8");
-        //    // p.Name = "deneme";
-        //    //await _productWriteRepository.SaveAsync();
-        //    //veri ekle
-        //    #endregion
-        //    #region gelen datayı tracke etmemek için
-        //    //Product p = await _productReadRepository.GetByIdAsync("CE1B0CB0-10FE-4A37-A9A2-3A24D5D6D0D8",false);
-        //    //p.Name = "deneme2";
-        //    //await _productWriteRepository.SaveAsync();
-        //    //false--> gelecek olan datayı track etme(takip etme/yapılan değişikliği sorguya dönüştürme) -->db'de herhangi bir değişiklik yapma
-        //    //bu yapı sadece listelenecek/görüntülenecek datalar için kullanılacak--üzerinde işlem yapılması istenmeyen datalar
-        //    #endregion
-        //}
+        #region 
         #endregion
 
         [HttpGet("{id}")]
@@ -106,6 +91,13 @@ namespace ETicaretAPI.API.Controllers
         {
             await _productWriteRepository.Remove(id);
             await _productWriteRepository.SaveAsync();
+            return Ok();
+        }
+
+        [HttpPost("[action]")]
+        public async Task<IActionResult> Upload()
+        {
+            _fileService.UploadAsync("resource/product-images", Request.Form.Files);
             return Ok();
         }
     }
