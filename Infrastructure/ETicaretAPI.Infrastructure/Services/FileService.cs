@@ -22,7 +22,7 @@ namespace ETicaretAPI.Infrastructure.Services
         {
             try
             {
-                await using FileStream fileStream = new(path, FileMode.Create, FileAccess.Write, FileShare.None, 1024 * 1024, useAsync: false);
+                await using FileStream fileStream = new(path, FileMode.Create,FileAccess.ReadWrite, FileShare.None, 1024 * 1024, useAsync: false);
 
                 await fileStream.CopyToAsync(fileStream);
                 await file.CopyToAsync(fileStream);
@@ -102,7 +102,7 @@ namespace ETicaretAPI.Infrastructure.Services
                 string fileNewName = await FileRenameAsync(uploadPath, file.FileName);
 
                 bool result = await CopyFileAsync($"{uploadPath}\\{fileNewName}", file);
-                datas.Add((fileNewName, $"{uploadPath}\\{fileNewName}"));
+                datas.Add((fileNewName, $"{path}\\{fileNewName}"));
                 results.Add(result);
             }
             if (results.TrueForAll(r => r.Equals(true)))

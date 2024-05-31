@@ -5,6 +5,10 @@ using ETicaretAPI.Persistence.Repositories;
 using ETicaretAPI.Application.IRepositories.ICustomer;
 using ETicaretAPI.Application.IRepositories.IOrder;
 using ETicaretAPI.Application.IRepositories.IProduct;
+using ETicaretAPI.Application.IRepositories.IFile;
+using ETicaretAPI.Persistence.Repositories.File;
+using ETicaretAPI.Application.IRepositories.IProductImageFile;
+using ETicaretAPI.Application.IRepositories.IInvoiceFile;
 
 namespace ETicaretAPI.Persistence
 {
@@ -24,6 +28,12 @@ namespace ETicaretAPI.Persistence
             services.AddScoped<IOrderWriteRepository, OrderWriteRepository>();
             services.AddScoped<IProductReadRepository, ProductReadRepository>();
             services.AddScoped<IProductWriteRepository, ProductWriteRepository>();
+            services.AddScoped<IFileReadRepository, FileReadRepository>();
+            services.AddScoped<IFileWriteRepository, FileWriteRepository>();
+            services.AddScoped<IProductImageFileReadRepository, ProuductImageFileReadRepository>();
+            services.AddScoped<IProductImageFileWriteRepository, ProductImageFileWriteRepository>();
+            services.AddScoped<IInvoiceFileReadRepository, InvoiceFileReadRepository>();
+            services.AddScoped<IInvoiceFileWriteRepository, InvoiceFileWriteRepository>();
 
             //addscope kullanılacaksa controllerda -public async Task Get()- olacak şekilde geri dönüş tipini 'Task' olarak belirtmeliyiz
             //yoksa context nesnesi dispose edilir
