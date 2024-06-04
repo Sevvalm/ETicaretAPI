@@ -1,9 +1,9 @@
-﻿using ETicaretAPI.Application.IRepositories.IFile;
+﻿using ETicaretAPI.Application.Abstraction.Storage;
+using ETicaretAPI.Application.IRepositories.IFile;
 using ETicaretAPI.Application.IRepositories.IInvoiceFile;
 using ETicaretAPI.Application.IRepositories.IProduct;
 using ETicaretAPI.Application.IRepositories.IProductImageFile;
 using ETicaretAPI.Application.RequestParameters;
-using ETicaretAPI.Application.Services;
 using ETicaretAPI.Application.ViewModels.Products;
 using ETicaretAPI.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
@@ -20,37 +20,40 @@ namespace ETicaretAPI.API.Controllers
         private readonly IProductReadRepository _productReadRepository;
         private readonly IProductWriteRepository _productWriteRepository;
         private readonly IWebHostEnvironment _webHostEnvironment;
-        readonly IFileService _fileService;
+       // readonly IFileService _fileService;
         readonly IFileReadRepository _fileReadRepository;
         readonly IFileWriteRepository _fileWriteRepository;
         readonly IProductImageFileReadRepository _productImageFileReadRepository;
         readonly IProductImageFileWriteRepository _productImageFileWriteRepository;
         readonly IInvoiceFileReadRepository _invoiceFileReadRepository;
         readonly IInvoiceFileWriteRepository _invoiceFileWriteRepository;
+        readonly IStorageService _storageService;
 
         public ProductsController(
             IProductReadRepository productReadRepository,
             IProductWriteRepository productWriteRepository,
             IWebHostEnvironment webHostEnvironment,
-            IFileService fileService, 
+            //IFileService fileService, 
             IFileReadRepository fileReadRepository,
             IFileWriteRepository fileWriteRepository,
             IProductImageFileReadRepository productImageFileReadRepository,
-            IProductImageFileWriteRepository productImageFileWriteRepository, 
-            IInvoiceFileReadRepository invoiceFileReadRepository, 
-            IInvoiceFileWriteRepository invoiceFileWriteRepository)
+            IProductImageFileWriteRepository productImageFileWriteRepository,
+            IInvoiceFileReadRepository invoiceFileReadRepository,
+            IInvoiceFileWriteRepository invoiceFileWriteRepository,
+            IStorageService storageService)
         {
             _productReadRepository = productReadRepository;
             _productWriteRepository = productWriteRepository;
             this._webHostEnvironment = webHostEnvironment;
-            _fileService = fileService;
+            //_fileService = fileService;
             _fileReadRepository = fileReadRepository;
             _fileWriteRepository = fileWriteRepository;
             _productImageFileReadRepository = productImageFileReadRepository;
             _productImageFileWriteRepository = productImageFileWriteRepository;
             _invoiceFileReadRepository = invoiceFileReadRepository;
             _invoiceFileWriteRepository = invoiceFileWriteRepository;
-        }        
+            _storageService = storageService;
+        }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(string id)
@@ -116,12 +119,16 @@ namespace ETicaretAPI.API.Controllers
         [HttpPost("[action]")]
         public async Task<IActionResult> Upload()
         {
-            var datas =await _fileService.UploadAsync("resource/product-images", Request.Form.Files);
+            //azur kullanıken container name resource/files şeklinde özel karakter içeremez  
+            //var datas = await _storageService.UploadAsync("resource/files", Request.Form.Files); (Local)
+            var datas = await _storageService.UploadAsync("files", Request.Form.Files); //azure
+
             await _productImageFileWriteRepository.AddRangeAsync(datas.Select(d => new ProductImageFile()
             {
                 FileName = d.fileName,
-                Path = d.path
-            }).ToList());
+                Path = d.pathOrContainerName,
+                Storage = _storageService.StorageName
+            }).ToList());;
             await _productImageFileWriteRepository.SaveAsync();
             return Ok();
         }

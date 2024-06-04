@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace ETicaretAPI.Application.Abstraction.Storage.LocalStorage
 {
-    public interface ILocalStorage
+    public interface ILocalStorage : IStorage
     {
+
     }
 }
