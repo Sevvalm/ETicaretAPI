@@ -58,11 +58,11 @@ namespace ETicaretAPI.Infrastructure.Services.Storage.Local
             List<(string fileName, string path)> datas = new();
             foreach (IFormFile file in files)
             {
-                string fileNewName = await FileRenameAsync(path, file.Name, HasFile);
+                string fileNewName =DateTime.Now.ToString("yyyy-MM-ddTHH-mm-ss-fffZ")+ "-" + file.Name;
                 CopyFileAsync($"{uploadPath}\\{fileNewName}", file);
                 datas.Add((fileNewName, $"{path}\\{fileNewName}"));
             }
-            return null;
+            return datas;
         }
     }
 }

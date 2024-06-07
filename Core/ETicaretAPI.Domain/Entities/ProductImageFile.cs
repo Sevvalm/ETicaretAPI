@@ -8,5 +8,7 @@ namespace ETicaretAPI.Domain.Entities
 {
     public class ProductImageFile : File
     {
+        //relations
+        public ICollection<Product> Products { get; set; }
     }
 }

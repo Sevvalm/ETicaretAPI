@@ -9,10 +9,9 @@ namespace ETicaretAPI.Infrastructure.Services.Storage
 {
     public class Storage
     {
-       protected delegate bool HasFile(string pathOrContainer, string fileName);
-       protected async Task<string> FileRenameAsync(string pathOrContainer, string fileName,HasFile hashFileMethod, bool first = true)
+        protected delegate bool HasFile(string pathOrContainerName, string fileName);
+        protected async Task<string> FileRenameAsync(string pathOrContainerName, string fileName, HasFile hasFileMethod, bool first = true)
         {
-            //string newFileName = NameOperation.CharacterRegulatory(fileName);
             string newFileName = await Task.Run<string>(async () =>
             {
                 string extension = Path.GetExtension(fileName);
@@ -53,12 +52,13 @@ namespace ETicaretAPI.Infrastructure.Services.Storage
                             newFileName = $"{Path.GetFileNameWithoutExtension(newFileName)}-2{extension}";
                     }
                 }
-              //if(File.Exist($"{path}\\{newFileName}"))
-                if (hashFileMethod(pathOrContainer, newFileName ))
-                    return await FileRenameAsync(pathOrContainer, newFileName,hashFileMethod, false);
+                //if (File.Exists($"{path}\\{newFileName}"))
+                if (hasFileMethod(pathOrContainerName, newFileName))
+                    return await FileRenameAsync(pathOrContainerName, newFileName, hasFileMethod, false);
                 else
                     return newFileName;
             });
+
             return newFileName;
         }
     }
