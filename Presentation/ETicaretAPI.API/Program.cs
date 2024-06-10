@@ -1,3 +1,4 @@
+using ETicaretAPI.Application;
 using ETicaretAPI.Application.Validators.Products;
 using ETicaretAPI.Infrastructure;
 using ETicaretAPI.Infrastructure.Enums;
@@ -14,23 +15,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 policy.WithOrigins("http://localhost:4200", "https://localhost:4200").AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 
-//builder.Services.AddCors(options =>
-//{
-//    options.AddDefaultPolicy(
-//        builder =>
-//        {
-//            builder
-//                .AllowAnyOrigin()
-//                .AllowAnyHeader()
-//                .AllowAnyMethod();
-//        });
-//});
-
 
 builder.Services.AddPersistanceService();
 builder.Services.AddInfrastructureServices();
+builder.Services.AddApplicationServices();
 
-//builder.Services.AddStorage(StorageType.Local);
+
 //builder.Services.AddStorage<LocalStorage>();
 builder.Services.AddStorage<AzureStorage>();
 
