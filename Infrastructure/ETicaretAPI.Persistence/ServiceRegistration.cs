@@ -9,6 +9,7 @@ using ETicaretAPI.Application.IRepositories.IFile;
 using ETicaretAPI.Persistence.Repositories.File;
 using ETicaretAPI.Application.IRepositories.IProductImageFile;
 using ETicaretAPI.Application.IRepositories.IInvoiceFile;
+using ETicaretAPI.Domain.Entities.Identity;
 
 namespace ETicaretAPI.Persistence
 {
@@ -20,6 +21,15 @@ namespace ETicaretAPI.Persistence
         public static void AddPersistanceService(this IServiceCollection services)
         {
             services.AddDbContext<ETicaretAPIDbContext>(options => options.UseSqlServer(Configuration.ConnectionString),ServiceLifetime.Singleton);
+
+            services.AddIdentity<AppUser, AppRole>(options =>
+            {
+                options.Password.RequiredLength = 3;
+                options.Password.RequireNonAlphanumeric = false;
+                options.Password.RequireDigit = false;
+                options.Password.RequireLowercase = false;
+                options.Password.RequireUppercase = false;
+            }).AddEntityFrameworkStores<ETicaretAPIDbContext>();
 
             //repository ler oluşturulduktan sonra IOC Container a gönder
             services.AddScoped<ICustomerWriteRepository, CustomerWriteRepository>();
