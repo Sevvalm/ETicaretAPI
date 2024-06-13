@@ -9,11 +9,13 @@ using ETicaretAPI.Application.Features.Commands.ProductCommand.UpdateProduct;
 using ETicaretAPI.Application.Features.Queries.ProductImageFileQuery.GetProductImage;
 using ETicaretAPI.Application.Features.Commands.ProductImageFileCommand.UploadProductImage;
 using ETicaretAPI.Application.Features.Commands.ProductImageFileCommand.RemoveProductImage;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ETicaretAPI.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(AuthenticationSchemes="Admin")]
     public class ProductsController : ControllerBase
     {
         readonly IMediator _mediator;
