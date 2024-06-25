@@ -1,5 +1,6 @@
 ﻿using Azure.Storage.Blobs.Models;
 using ETicaretAPI.Application.Features.Commands.AppUser.CreateUser;
+using ETicaretAPI.Application.Features.Commands.AppUser.GoogleLogin;
 using ETicaretAPI.Application.Features.Commands.AppUser.LoginUser;
 using MediatR;
 using Microsoft.AspNetCore.Http;
@@ -18,7 +19,6 @@ namespace ETicaretAPI.API.Controllers
             _mediator = mediator;
         }
 
-
         [HttpPost]
         public async Task<IActionResult> CreatUser(CreateUserCommandRequest createUserCommandRequest)
         {
@@ -32,5 +32,13 @@ namespace ETicaretAPI.API.Controllers
             LoginUserCommandResponse response = await _mediator.Send(loginUserCommandRequest);
             return Ok(response);
         }
+
+        [HttpPost("googlelogin")]
+        public async Task<IActionResult> GoogleLogin(GoogleLoginCommandRequest googleLoginCommandRequest)
+        {
+            GoogleLoginCommandResponse response = await _mediator.Send(googleLoginCommandRequest);
+            return Ok(response);
+        }
+    
     }
 }

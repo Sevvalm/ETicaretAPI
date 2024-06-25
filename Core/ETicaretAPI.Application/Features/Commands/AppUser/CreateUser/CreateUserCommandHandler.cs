@@ -1,4 +1,6 @@
-﻿using ETicaretAPI.Application.Exceptions;
+﻿using ETicaretAPI.Application.Abstraction.Token;
+using ETicaretAPI.Application.DTOs;
+using ETicaretAPI.Application.Exceptions;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 
@@ -8,7 +10,7 @@ namespace ETicaretAPI.Application.Features.Commands.AppUser.CreateUser
     {
         readonly UserManager<Domain.Entities.Identity.AppUser> _usermanager;
 
-        public CreateUserCommandHandler(UserManager<Domain.Entities.Identity.AppUser> usermanager)
+        public CreateUserCommandHandler(UserManager<Domain.Entities.Identity.AppUser> usermanager, ITokenHandler tokenHandler)
         {
             _usermanager = usermanager;
         }
@@ -36,6 +38,7 @@ namespace ETicaretAPI.Application.Features.Commands.AppUser.CreateUser
                     response.Message += $"{error.Code}- {error.Description }\n";
                 }
             }
+           
             return response;
         }
     }

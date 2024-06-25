@@ -19,7 +19,7 @@ namespace ETicaretAPI.Infrastructure.Services.Token
             _configuration = configuration;
         }
 
-        public Application.DTOs.Token CreateAccesToken(int minute)
+        public Application.DTOs.Token CreateAccessToken(int minute)
         {
             Application.DTOs.Token token = new();
 

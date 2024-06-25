@@ -9,6 +9,6 @@ namespace ETicaretAPI.Application.Abstraction.Token
 {
     public interface ITokenHandler
     {
-        DTOs.Token CreateAccesToken(int minute);
+        DTOs.Token CreateAccessToken(int minute);
     }
 }
