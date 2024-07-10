@@ -1,13 +1,13 @@
-using ETicaretAPI.Application;
-using ETicaretAPI.Application.Validators.Products;
-using ETicaretAPI.Infrastructure;
-using ETicaretAPI.Infrastructure.Filters;
-using ETicaretAPI.Infrastructure.Services.Storage.Azure;
-using ETicaretAPI.Persistence;
-using FluentValidation.AspNetCore;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using ETicaretAPI.Persistence;
+using ETicaretAPI.Application;
+using ETicaretAPI.Infrastructure;
+using FluentValidation.AspNetCore;
+using Microsoft.IdentityModel.Tokens;
+using ETicaretAPI.Infrastructure.Filters;
+using ETicaretAPI.Application.Validators.Products;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using ETicaretAPI.Infrastructure.Services.Storage.Azure;
 
 var builder = WebApplication.CreateBuilder(args);
 

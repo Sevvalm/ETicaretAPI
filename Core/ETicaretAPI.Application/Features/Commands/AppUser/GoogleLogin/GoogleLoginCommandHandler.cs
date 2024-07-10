@@ -1,16 +1,8 @@
-﻿using ETicaretAPI.Application.Abstraction.Token;
-using ETicaretAPI.Application.DTOs;
-using ETicaretAPI.Domain.Entities.Identity;
+﻿using MediatR;
 using Google.Apis.Auth;
-using MediatR;
+using ETicaretAPI.Application.DTOs;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Configuration;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static ETicaretAPI.Application.Features.Commands.AppUser.GoogleLogin.GoogleLoginCommandHandler;
+using ETicaretAPI.Application.Abstraction.Token;
 using static Google.Apis.Auth.GoogleJsonWebSignature;
 
 namespace ETicaretAPI.Application.Features.Commands.AppUser.GoogleLogin

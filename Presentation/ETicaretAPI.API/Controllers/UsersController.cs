@@ -1,10 +1,8 @@
-﻿using Azure.Storage.Blobs.Models;
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using ETicaretAPI.Application.Features.Commands.AppUser.LoginUser;
 using ETicaretAPI.Application.Features.Commands.AppUser.CreateUser;
 using ETicaretAPI.Application.Features.Commands.AppUser.GoogleLogin;
-using ETicaretAPI.Application.Features.Commands.AppUser.LoginUser;
-using MediatR;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 
 namespace ETicaretAPI.API.Controllers
 {

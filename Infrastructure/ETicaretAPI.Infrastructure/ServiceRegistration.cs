@@ -1,14 +1,12 @@
-﻿using ETicaretAPI.Application.Abstraction.Storage;
-using ETicaretAPI.Application.Abstraction.Token;
-using ETicaretAPI.Application.DTOs;
-using ETicaretAPI.Infrastructure.Enums;
+﻿using ETicaretAPI.Infrastructure.Enums;
 using ETicaretAPI.Infrastructure.Services;
+using Microsoft.Extensions.DependencyInjection;
+using ETicaretAPI.Application.Abstraction.Token;
+using ETicaretAPI.Infrastructure.Services.Token;
+using ETicaretAPI.Application.Abstraction.Storage;
 using ETicaretAPI.Infrastructure.Services.Storage;
 using ETicaretAPI.Infrastructure.Services.Storage.Azure;
 using ETicaretAPI.Infrastructure.Services.Storage.Local;
-using ETicaretAPI.Infrastructure.Services.Token;
-using Microsoft.Extensions.DependencyInjection;
-using System.Diagnostics;
 
 namespace ETicaretAPI.Infrastructure
 {

@@ -1,8 +1,8 @@
-﻿using ETicaretAPI.Application.Abstraction.Token;
+﻿using MediatR;
 using ETicaretAPI.Application.DTOs;
-using ETicaretAPI.Application.Exceptions;
-using MediatR;
 using Microsoft.AspNetCore.Identity;
+using ETicaretAPI.Application.Exceptions;
+using ETicaretAPI.Application.Abstraction.Token;
 
 namespace ETicaretAPI.Application.Features.Commands.AppUser.LoginUser
 {
