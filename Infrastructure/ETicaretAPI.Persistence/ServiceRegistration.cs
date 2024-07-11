@@ -1,15 +1,18 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.EntityFrameworkCore;
 using ETicaretAPI.Persistence.Contexts;
-using Microsoft.EntityFrameworkCore;
+using ETicaretAPI.Persistence.Services;
 using ETicaretAPI.Persistence.Repositories;
-using ETicaretAPI.Application.IRepositories.ICustomer;
+using ETicaretAPI.Domain.Entities.Identity;
+using Microsoft.Extensions.DependencyInjection;
+using ETicaretAPI.Persistence.Repositories.File;
+using ETicaretAPI.Application.IRepositories.IFile;
+using ETicaretAPI.Application.Abstraction.Services;
 using ETicaretAPI.Application.IRepositories.IOrder;
 using ETicaretAPI.Application.IRepositories.IProduct;
-using ETicaretAPI.Application.IRepositories.IFile;
-using ETicaretAPI.Persistence.Repositories.File;
-using ETicaretAPI.Application.IRepositories.IProductImageFile;
+using ETicaretAPI.Application.IRepositories.ICustomer;
 using ETicaretAPI.Application.IRepositories.IInvoiceFile;
-using ETicaretAPI.Domain.Entities.Identity;
+using ETicaretAPI.Application.IRepositories.IProductImageFile;
+using ETicaretAPI.Application.Abstraction.Services.Authentication;
 
 namespace ETicaretAPI.Persistence
 {
@@ -32,18 +35,27 @@ namespace ETicaretAPI.Persistence
             }).AddEntityFrameworkStores<ETicaretAPIDbContext>();
 
             //repository ler oluşturulduktan sonra IOC Container a gönder
-            services.AddScoped<ICustomerWriteRepository, CustomerWriteRepository>();
-            services.AddScoped<ICustomerReadRepository, CustomerReadRepository>();
+            services.AddScoped<IFileReadRepository, FileReadRepository>();
             services.AddScoped<IOrderReadRepository, OrderReadRepository>();
+            services.AddScoped<IFileWriteRepository, FileWriteRepository>();
             services.AddScoped<IOrderWriteRepository, OrderWriteRepository>();
             services.AddScoped<IProductReadRepository, ProductReadRepository>();
+            services.AddScoped<ICustomerReadRepository, CustomerReadRepository>();
             services.AddScoped<IProductWriteRepository, ProductWriteRepository>();
-            services.AddScoped<IFileReadRepository, FileReadRepository>();
-            services.AddScoped<IFileWriteRepository, FileWriteRepository>();
-            services.AddScoped<IProductImageFileReadRepository, ProuductImageFileReadRepository>();
-            services.AddScoped<IProductImageFileWriteRepository, ProductImageFileWriteRepository>();
+            services.AddScoped<ICustomerWriteRepository, CustomerWriteRepository>();
             services.AddScoped<IInvoiceFileReadRepository, InvoiceFileReadRepository>();
             services.AddScoped<IInvoiceFileWriteRepository, InvoiceFileWriteRepository>();
+            services.AddScoped<IProductImageFileReadRepository, ProuductImageFileReadRepository>();
+            services.AddScoped<IProductImageFileWriteRepository, ProductImageFileWriteRepository>();
+
+
+            services.AddScoped<IAuthService,AuthService>();
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IExternalAuthentication, AuthService>();
+            services.AddScoped<IInternalAuthentication, AuthService>();
+
+
+
 
             //addscope kullanılacaksa controllerda -public async Task Get()- olacak şekilde geri dönüş tipini 'Task' olarak belirtmeliyiz
             //yoksa context nesnesi dispose edilir

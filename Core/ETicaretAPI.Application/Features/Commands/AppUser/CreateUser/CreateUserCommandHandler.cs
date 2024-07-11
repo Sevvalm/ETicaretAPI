@@ -1,5 +1,7 @@
-﻿using ETicaretAPI.Application.Abstraction.Token;
+﻿using ETicaretAPI.Application.Abstraction.Services;
+using ETicaretAPI.Application.Abstraction.Token;
 using ETicaretAPI.Application.DTOs;
+using ETicaretAPI.Application.DTOs.User;
 using ETicaretAPI.Application.Exceptions;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
@@ -8,38 +10,29 @@ namespace ETicaretAPI.Application.Features.Commands.AppUser.CreateUser
 {
     public class CreateUserCommandHandler : IRequestHandler<CreateUserCommandRequest, CreateUserCommandResponse>
     {
-        readonly UserManager<Domain.Entities.Identity.AppUser> _usermanager;
+        readonly IUserService _userservice;
 
-        public CreateUserCommandHandler(UserManager<Domain.Entities.Identity.AppUser> usermanager, ITokenHandler tokenHandler)
+        public CreateUserCommandHandler(IUserService userservice)
         {
-            _usermanager = usermanager;
+            _userservice = userservice;
         }
 
         public async Task<CreateUserCommandResponse> Handle(CreateUserCommandRequest request, CancellationToken cancellationToken)
         {
-          IdentityResult result =  await _usermanager.CreateAsync(new()
+           CreateUserResponse response = await _userservice.CreatUser(new()
             {
-                Id = Guid.NewGuid().ToString(),
-                NameSurname = request.NameSurName,
+                NameSurName = request.NameSurName,
                 UserName = request.UserName,
                 Email = request.Email,
-            }, request.Password);
-
-
-            CreateUserCommandResponse response = new () { Succeeded = result.Succeeded};
-            if (result.Succeeded)
+                Password = request.Password,
+                PasswordConfirm = request.PasswordConfirm,
+            });
+            
+            return new()
             {
-                response.Message = "Kullanıcı başarıyla eklenmiştir!";
-            }
-            else
-            {
-                foreach(var error in result.Errors)
-                {
-                    response.Message += $"{error.Code}- {error.Description }\n";
-                }
-            }
-           
-            return response;
+                Message=response.Message,
+                Succeeded=response.Succeeded,
+            };
         }
     }
 }
