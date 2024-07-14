@@ -1,26 +1,24 @@
 ﻿using Google.Apis.Auth;
 using ETicaretAPI.Application.DTOs;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using ETicaretAPI.Application.Exceptions;
 using ETicaretAPI.Domain.Entities.Identity;
 using ETicaretAPI.Application.Abstraction.Token;
 using ETicaretAPI.Application.Abstraction.Services;
-using Azure.Core;
-using ETicaretAPI.Application.Exceptions;
-using ETicaretAPI.Application.Features.Commands.AppUser.LoginUser;
-using Microsoft.EntityFrameworkCore;
 
 namespace ETicaretAPI.Persistence.Services
 {
     public class AuthService : IAuthService
     {
-        readonly UserManager<Domain.Entities.Identity.AppUser> _userManager;
+        readonly UserManager<AppUser> _userManager;
         readonly ITokenHandler _tokenHandler;
         readonly IConfiguration _configuration;
-        readonly SignInManager<Domain.Entities.Identity.AppUser> _signInManager;
+        readonly SignInManager<AppUser> _signInManager;
         readonly IUserService _userService;
 
-        public AuthService(ITokenHandler tokenHandler, UserManager<Domain.Entities.Identity.AppUser> userManager, IConfiguration configuration, SignInManager<AppUser> signInManager, IUserService userService)
+        public AuthService(ITokenHandler tokenHandler, UserManager<AppUser> userManager, IConfiguration configuration, SignInManager<AppUser> signInManager, IUserService userService)
         {
             _tokenHandler = tokenHandler;
             _userManager = userManager;
@@ -53,7 +51,7 @@ namespace ETicaretAPI.Persistence.Services
             {
                 await _userManager.AddLoginAsync(user, info); //AspNetUserLogins
 
-                Token token = _tokenHandler.CreateAccessToken(accessTokenLifeTime);
+                Token token = _tokenHandler.CreateAccessToken(accessTokenLifeTime,user);
                 await _userService.UpdateRefreshToken(token.RefreshToken, user, token.Expiration, 15);
                 return token;
             }
@@ -92,7 +90,7 @@ namespace ETicaretAPI.Persistence.Services
             SignInResult result = await _signInManager.CheckPasswordSignInAsync(user, Password, false);
             if (result.Succeeded) //Authentication başarılı
             {
-                Token token = _tokenHandler.CreateAccessToken(accessTokenLifeTime);
+                Token token = _tokenHandler.CreateAccessToken(accessTokenLifeTime, user);
                 await _userService.UpdateRefreshToken(token.RefreshToken, user, token.Expiration, 15);
                 return token;
             }
@@ -105,7 +103,7 @@ namespace ETicaretAPI.Persistence.Services
 
             if (user != null && user?.RefreshTokenEndDate > DateTime.UtcNow)
             {
-                Token token = _tokenHandler.CreateAccessToken(15);
+                Token token = _tokenHandler.CreateAccessToken(15,user);
                 await _userService.UpdateRefreshToken(token.RefreshToken, user, token.Expiration, 15);
                 return token;
             }

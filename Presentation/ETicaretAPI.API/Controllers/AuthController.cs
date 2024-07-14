@@ -1,9 +1,8 @@
-﻿using ETicaretAPI.Application.Features.Commands.AppUser.GoogleLogin;
-using ETicaretAPI.Application.Features.Commands.AppUser.LoginUser;
-using ETicaretAPI.Application.Features.Commands.AppUser.RefreshTokenLogin;
-using MediatR;
-using Microsoft.AspNetCore.Http;
+﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using ETicaretAPI.Application.Features.Commands.AppUser.LoginUser;
+using ETicaretAPI.Application.Features.Commands.AppUser.GoogleLogin;
+using ETicaretAPI.Application.Features.Commands.AppUser.RefreshTokenLogin;
 
 namespace ETicaretAPI.API.Controllers
 {

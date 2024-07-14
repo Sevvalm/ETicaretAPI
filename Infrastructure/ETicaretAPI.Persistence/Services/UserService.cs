@@ -1,16 +1,8 @@
-﻿using Azure.Core;
-using ETicaretAPI.Application.Abstraction.Services;
+﻿using Microsoft.AspNetCore.Identity;
 using ETicaretAPI.Application.DTOs.User;
 using ETicaretAPI.Application.Exceptions;
-using ETicaretAPI.Application.Features.Commands.AppUser.CreateUser;
 using ETicaretAPI.Domain.Entities.Identity;
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Identity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ETicaretAPI.Application.Abstraction.Services;
 
 namespace ETicaretAPI.Persistence.Services
 {

@@ -1,26 +1,27 @@
-﻿using ETicaretAPI.Application.Abstraction.Token;
-using Microsoft.Extensions.Configuration;
-using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
-using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
-using System.Security.Cryptography;
+﻿using Serilog;
 using System.Text;
-using System.Threading.Tasks;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using Microsoft.Extensions.Configuration;
+using ETicaretAPI.Domain.Entities.Identity;
+using ETicaretAPI.Application.Abstraction.Token;
 
 namespace ETicaretAPI.Infrastructure.Services.Token
 {
     public class TokenHandler : ITokenHandler
     {
         readonly IConfiguration _configuration;
+       
 
         public TokenHandler(IConfiguration configuration)
         {
             _configuration = configuration;
+            
         }
 
-        public Application.DTOs.Token CreateAccessToken(int second)
+        public Application.DTOs.Token CreateAccessToken(int second,AppUser user)
         {
             Application.DTOs.Token token = new();
 
@@ -37,18 +38,21 @@ namespace ETicaretAPI.Infrastructure.Services.Token
                 audience: _configuration["Token:Audience"],
                 expires: token.Expiration,
                 notBefore: DateTime.Now,
-                signingCredentials: signingCredentials
+                signingCredentials: signingCredentials,
+                claims: new List<Claim> { new(ClaimTypes.Name, user.UserName) }
                 );
-            //token oluşturucu sınıfından bir örnek alalım
+            //token oluştur
             JwtSecurityTokenHandler tokenHandler = new();
             token.AccessToken = tokenHandler.WriteToken(SecurityToken);
 
+            //refreshToken oluştur
+            token.RefreshToken = CreateRefreshToken();
 
-             token.RefreshToken = CreateRefreshToken();
+            //Loglama işlemi
+            Log.ForContext("user_name", user.UserName).Information("Access token created for user: {UserName}", user.UserName);
 
             return token;
         }
-
         public string CreateRefreshToken()
         {
             byte[] number = new byte[32];

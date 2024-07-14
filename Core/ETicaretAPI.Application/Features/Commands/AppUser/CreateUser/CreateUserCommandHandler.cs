@@ -1,10 +1,6 @@
-﻿using ETicaretAPI.Application.Abstraction.Services;
-using ETicaretAPI.Application.Abstraction.Token;
-using ETicaretAPI.Application.DTOs;
+﻿using MediatR;
 using ETicaretAPI.Application.DTOs.User;
-using ETicaretAPI.Application.Exceptions;
-using MediatR;
-using Microsoft.AspNetCore.Identity;
+using ETicaretAPI.Application.Abstraction.Services;
 
 namespace ETicaretAPI.Application.Features.Commands.AppUser.CreateUser
 {
