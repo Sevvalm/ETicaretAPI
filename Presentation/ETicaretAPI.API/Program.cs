@@ -8,6 +8,7 @@ using ETicaretAPI.Persistence;
 using ETicaretAPI.Application;
 using Serilog.Sinks.MSSqlServer;
 using ETicaretAPI.Infrastructure;
+using ETicaretAPI.API.Extensions;
 using FluentValidation.AspNetCore;
 using System.Collections.ObjectModel;
 using Microsoft.IdentityModel.Tokens;
@@ -97,6 +98,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.ConfigureExceptionHandler<Program>(app.Services.GetRequiredService<ILogger<Program>>());
 app.UseStaticFiles(); //wwwroot'u kullanabilmek için bu çağırılmalı
 app.UseSerilogRequestLogging();
 
