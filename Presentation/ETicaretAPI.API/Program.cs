@@ -3,6 +3,7 @@ using System.Text;
 using System.Data;
 using Serilog.Core;
 using Serilog.Context;
+using ETicaretAPI.SignalR;
 using System.Security.Claims;
 using ETicaretAPI.Persistence;
 using ETicaretAPI.Application;
@@ -21,7 +22,8 @@ using ETicaretAPI.Infrastructure.Services.Storage.Azure;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
-policy.WithOrigins("http://localhost:4200", "https://localhost:4200").AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
+policy.WithOrigins("http://localhost:4200", "https://localhost:4200").AllowAnyHeader().AllowAnyMethod().AllowCredentials().AllowCredentials()
+));
 
 
 var configuration = new ConfigurationBuilder()
@@ -61,7 +63,7 @@ builder.Services.AddHttpLogging(logging =>
 builder.Services.AddPersistanceService();
 builder.Services.AddInfrastructureServices();
 builder.Services.AddApplicationServices();
-
+builder.Services.AddSignalRServices();
 
 //builder.Services.AddStorage<LocalStorage>();
 builder.Services.AddStorage<AzureStorage>();
@@ -119,5 +121,6 @@ app.Use(async (context, next) =>
 });
 
 app.MapControllers();
+app.MapHubs(); //HubRegistration
 
 app.Run();

@@ -5,19 +5,21 @@ VisualStudioVersion = 17.9.34701.34
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{55C6D62F-120A-475F-AE1F-C0C215C87189}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ETicaretAPI.Domain", "Core\ETicaretAPI.Domain\ETicaretAPI.Domain.csproj", "{7EB37CC1-F484-4742-B29F-CDFF419AD229}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ETicaretAPI.Domain", "Core\ETicaretAPI.Domain\ETicaretAPI.Domain.csproj", "{7EB37CC1-F484-4742-B29F-CDFF419AD229}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ETicaretAPI.Application", "Core\ETicaretAPI.Application\ETicaretAPI.Application.csproj", "{A57F66DA-2FAB-4D87-926C-E602EF097069}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ETicaretAPI.Application", "Core\ETicaretAPI.Application\ETicaretAPI.Application.csproj", "{A57F66DA-2FAB-4D87-926C-E602EF097069}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{8268577F-B177-4321-AD86-7888BB0CA3B5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ETicaretAPI.Infrastructure", "Infrastructure\ETicaretAPI.Infrastructure\ETicaretAPI.Infrastructure.csproj", "{AF3679F0-970F-477F-A322-2E284B2661E7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ETicaretAPI.Infrastructure", "Infrastructure\ETicaretAPI.Infrastructure\ETicaretAPI.Infrastructure.csproj", "{AF3679F0-970F-477F-A322-2E284B2661E7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ETicaretAPI.Persistence", "Infrastructure\ETicaretAPI.Persistence\ETicaretAPI.Persistence.csproj", "{C5574DB5-9B4D-400D-8DBE-44E6AB616BD4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ETicaretAPI.Persistence", "Infrastructure\ETicaretAPI.Persistence\ETicaretAPI.Persistence.csproj", "{C5574DB5-9B4D-400D-8DBE-44E6AB616BD4}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{CD518D9B-0ECD-4100-AC38-A480E2D38076}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ETicaretAPI.API", "Presentation\ETicaretAPI.API\ETicaretAPI.API.csproj", "{9E5C7C07-F6E3-488E-BD68-04853D0DBA44}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ETicaretAPI.API", "Presentation\ETicaretAPI.API\ETicaretAPI.API.csproj", "{9E5C7C07-F6E3-488E-BD68-04853D0DBA44}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ETicaretAPI.SignalR", "Infrastructure\ETicaretAPI.SingalR\ETicaretAPI.SignalR.csproj", "{8F7DAB11-7EB4-48AB-911A-AC4A4C2CB7BC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,6 +47,10 @@ Global
 		{9E5C7C07-F6E3-488E-BD68-04853D0DBA44}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9E5C7C07-F6E3-488E-BD68-04853D0DBA44}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9E5C7C07-F6E3-488E-BD68-04853D0DBA44}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8F7DAB11-7EB4-48AB-911A-AC4A4C2CB7BC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F7DAB11-7EB4-48AB-911A-AC4A4C2CB7BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F7DAB11-7EB4-48AB-911A-AC4A4C2CB7BC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F7DAB11-7EB4-48AB-911A-AC4A4C2CB7BC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -55,6 +61,7 @@ Global
 		{AF3679F0-970F-477F-A322-2E284B2661E7} = {8268577F-B177-4321-AD86-7888BB0CA3B5}
 		{C5574DB5-9B4D-400D-8DBE-44E6AB616BD4} = {8268577F-B177-4321-AD86-7888BB0CA3B5}
 		{9E5C7C07-F6E3-488E-BD68-04853D0DBA44} = {CD518D9B-0ECD-4100-AC38-A480E2D38076}
+		{8F7DAB11-7EB4-48AB-911A-AC4A4C2CB7BC} = {8268577F-B177-4321-AD86-7888BB0CA3B5}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1DEA7DAF-0AA9-41F1-A1F6-C66778BB2184}

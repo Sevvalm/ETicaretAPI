@@ -1,4 +1,5 @@
-﻿using ETicaretAPI.Application.IRepositories.IProduct;
+﻿using ETicaretAPI.Application.Abstraction.Hubs;
+using ETicaretAPI.Application.IRepositories.IProduct;
 using MediatR;
 using Microsoft.AspNetCore.Http.HttpResults;
 using System;
@@ -13,10 +14,11 @@ namespace ETicaretAPI.Application.Features.Commands.ProductCommand.CreateProduct
     {
 
         readonly IProductWriteRepository _productWriteRepository;
-
-        public CreateProductCommandHandler(IProductWriteRepository productWriteRepository)
+        readonly IProductHubService _productHubService;
+        public CreateProductCommandHandler(IProductWriteRepository productWriteRepository, IProductHubService productHubService)
         {
             _productWriteRepository = productWriteRepository;
+            _productHubService = productHubService;
         }
 
         public async Task<CreateProductCommandResponse> Handle(CreateProductCommandRequest request, CancellationToken cancellationToken)
@@ -28,6 +30,8 @@ namespace ETicaretAPI.Application.Features.Commands.ProductCommand.CreateProduct
                 Stock = request.Stock
             });
             await _productWriteRepository.SaveAsync();
+            await _productHubService.ProductAddedMessageAsync($"{request.Name} isminde bir ürün eklenmiştir.");
+
             return new();
         }
     }
