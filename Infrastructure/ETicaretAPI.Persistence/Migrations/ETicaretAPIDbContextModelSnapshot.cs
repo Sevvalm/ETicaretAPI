@@ -387,6 +387,9 @@ namespace ETicaretAPI.Persistence.Migrations
                 {
                     b.HasBaseType("ETicaretAPI.Domain.Entities.File");
 
+                    b.Property<bool>("ShowCase")
+                        .HasColumnType("bit");
+
                     b.HasDiscriminator().HasValue("ProductImageFile");
                 });
 

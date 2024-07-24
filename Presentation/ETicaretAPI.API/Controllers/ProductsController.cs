@@ -10,18 +10,20 @@ using ETicaretAPI.Application.Features.Queries.ProductImageFileQuery.GetProductI
 using ETicaretAPI.Application.Features.Commands.ProductImageFileCommand.UploadProductImage;
 using ETicaretAPI.Application.Features.Commands.ProductImageFileCommand.RemoveProductImage;
 using Microsoft.AspNetCore.Authorization;
+using ETicaretAPI.Application.Features.Commands.ChangeShowCase;
 
 namespace ETicaretAPI.API.Controllers
 {
     [Route("api/[controller]")]
-    [ApiController]
-    [Authorize(AuthenticationSchemes="Admin")]
+    [ApiController] 
     public class ProductsController : ControllerBase
     {
         readonly IMediator _mediator;
+        //readonly ILogger _logger; // LOGGERDA HATA VAR DEPENDENCYSİNDE
         public ProductsController(IMediator mediator)
         {
-          _mediator = mediator;
+            _mediator = mediator;
+            //_logger = logger;
         }
 
         [HttpGet("{id}")]
@@ -39,6 +41,7 @@ namespace ETicaretAPI.API.Controllers
         }
 
         [HttpPost("CreateProduct")]
+        [Authorize(AuthenticationSchemes = "Admin")]
         public async Task<IActionResult> CreateProduct(CreateProductCommandRequest createProductCommandRequest)
         {
             CreateProductCommandResponse response = await _mediator.Send(createProductCommandRequest);
@@ -46,6 +49,7 @@ namespace ETicaretAPI.API.Controllers
         }
 
         [HttpPut("UpdateProduct")]
+        [Authorize(AuthenticationSchemes = "Admin")]
         public async Task<IActionResult> UpdateProduct(UpdateProductCommandRequest updateProductCommandRequest)
         {
             UpdateProductCommandResponse response = await _mediator.Send(updateProductCommandRequest);
@@ -53,11 +57,13 @@ namespace ETicaretAPI.API.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(AuthenticationSchemes = "Admin")]
         public async Task<IActionResult> DeleteProduct([FromRoute]RemoveProductCommandRequest removeProductCommandRequest)
         {
             RemoveProductCommandResponse response = await _mediator.Send(removeProductCommandRequest);
             return Ok();
-        } //FromQuery olarak yazınca olmuyor!!
+        } 
+        //FromQuery olarak yazınca olmuyor!!
 
         //[HttpDelete("{id}")]
         //public async Task<IActionResult> DeleteProduct([FromRoute] Guid id)
@@ -67,17 +73,19 @@ namespace ETicaretAPI.API.Controllers
         //    return Ok();
         //}
         //
-        // delete işlemlerinin ikiside çalışıyor
+        // delete işlemlerinin ikisi de çalışıyor
 
         [HttpPost("[action]")]
+        [Authorize(AuthenticationSchemes = "Admin")]
         public async Task<IActionResult> Upload([FromQuery] UploadProductImageCommandRequest uploadProductImageCommandRequest)
         {
-            uploadProductImageCommandRequest.Files = Request.Form.Files;
-            UploadProductImageCommandResponse response = await _mediator.Send(uploadProductImageCommandRequest);
-            return Ok();
+                uploadProductImageCommandRequest.Files = Request.Form.Files;
+                UploadProductImageCommandResponse response = await _mediator.Send(uploadProductImageCommandRequest);
+                return Ok();          
         }
 
         [HttpGet("[action]/{id}")]
+        [Authorize(AuthenticationSchemes = "Admin")]
         public async Task<IActionResult> GetProductImages([FromRoute] GetProductImageFileQueryRequest getProductImageFileQueryRequest)
         {
            List<GetProductImageFileQueryResponse> response = await _mediator.Send(getProductImageFileQueryRequest);
@@ -85,11 +93,20 @@ namespace ETicaretAPI.API.Controllers
         }
 
         [HttpDelete("[action]/{Id}")]
+        [Authorize(AuthenticationSchemes = "Admin")]
         public async Task<IActionResult> DeleteProductImage([FromRoute] RemoveProductImageCommandRequest removeProductImageCommandRequest, [FromQuery] string imageId)
         {
             removeProductImageCommandRequest.ImageId = imageId;
             RemoveProductImageCommandResponse response = await _mediator.Send(removeProductImageCommandRequest);
             return Ok();
+        }
+
+        [HttpGet("[action]")]
+        [Authorize(AuthenticationSchemes = "Admin")]
+        public async Task<IActionResult> ChangeShowCaseImage([FromQuery] ChangeShowCaseCommandRequest changeShowCaseCommandRequest)
+        {
+            ChangeShowCaseCommandResponse response = await _mediator.Send(changeShowCaseCommandRequest);
+            return Ok(response);
         }
     }    
 }
