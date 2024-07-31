@@ -18,12 +18,10 @@ namespace ETicaretAPI.API.Controllers
     [ApiController] 
     public class ProductsController : ControllerBase
     {
-        readonly IMediator _mediator;
-        //readonly ILogger _logger; // LOGGERDA HATA VAR DEPENDENCYSİNDE
+        readonly IMediator _mediator;       
         public ProductsController(IMediator mediator)
         {
             _mediator = mediator;
-            //_logger = logger;
         }
 
         [HttpGet("{id}")]
