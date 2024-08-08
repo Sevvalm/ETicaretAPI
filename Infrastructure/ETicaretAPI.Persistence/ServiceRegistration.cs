@@ -13,6 +13,10 @@ using ETicaretAPI.Application.IRepositories.ICustomer;
 using ETicaretAPI.Application.IRepositories.IInvoiceFile;
 using ETicaretAPI.Application.IRepositories.IProductImageFile;
 using ETicaretAPI.Application.Abstraction.Services.Authentication;
+using ETicaretAPI.Application.IRepositories.IBasket;
+using ETicaretAPI.Persistence.Repositories.Basket;
+using ETicaretAPI.Application.IRepositories.IBasketItem;
+using ETicaretAPI.Persistence.Repositories.BasketItem;
 
 namespace ETicaretAPI.Persistence
 {
@@ -47,6 +51,11 @@ namespace ETicaretAPI.Persistence
             services.AddScoped<IInvoiceFileWriteRepository, InvoiceFileWriteRepository>();
             services.AddScoped<IProductImageFileReadRepository, ProuductImageFileReadRepository>();
             services.AddScoped<IProductImageFileWriteRepository, ProductImageFileWriteRepository>();
+
+            services.AddScoped<IBasketReadRepository, BasketReadRepository>();
+            services.AddScoped<IBasketWriteRepository, BasketWriteRepository>();
+            services.AddScoped<IBasketItemReadRepository, BasketItemReadRepository>();
+            services.AddScoped<IBasketItemWriteRepository, BasketItemWriteRepository>();
 
 
             services.AddScoped<IAuthService,AuthService>();

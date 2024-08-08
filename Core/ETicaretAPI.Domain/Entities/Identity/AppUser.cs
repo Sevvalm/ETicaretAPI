@@ -8,5 +8,10 @@ namespace ETicaretAPI.Domain.Entities.Identity
 
         public string? RefreshToken { get; set; }
         public DateTime? RefreshTokenEndDate { get; set; }
+
+
+        //relations
+        public ICollection<Basket> Baskets { get; set; }
+
     }
 }
