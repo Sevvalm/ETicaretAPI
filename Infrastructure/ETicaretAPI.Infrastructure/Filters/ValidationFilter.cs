@@ -9,8 +9,7 @@ using System.Threading.Tasks;
 namespace ETicaretAPI.Infrastructure.Filters
 {
     public class ValidationFilter : IAsyncActionFilter
-    { //IAsyncActionFilter --> action a gelen isteklerde devreye giren bir filter, bunun üstünden validation işlemleri gerçekleştireceğiz
-        public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
+    {          public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
         {
             if (!context.ModelState.IsValid)
             {

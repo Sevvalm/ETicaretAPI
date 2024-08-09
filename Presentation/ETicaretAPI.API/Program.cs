@@ -60,7 +60,8 @@ builder.Services.AddHttpLogging(logging =>
     logging.RequestBodyLogLimit = 4096;
     logging.ResponseBodyLogLimit = 4096;
 });
-
+builder.Services.AddHttpContextAccessor(); //Client'tan gelen request neticesinde olusturulan HttpContext nesnesine
+                                           //katmanlardaki class'lar üzerinden(busineess logic) erisebilmemizi saglayan bir servistir
 builder.Services.AddPersistanceService();
 builder.Services.AddInfrastructureServices();
 builder.Services.AddApplicationServices();
@@ -89,7 +90,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
         ValidIssuer = builder.Configuration["Token:Issure"],
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Token:SecurityKey"])),
         LifetimeValidator = (notBefore, expires, securityToken, validationParameters) => expires != null ? expires > DateTime.UtcNow : false,
-        NameClaimType = ClaimTypes.Name //JWT üzerinde Name claimne karþýlýk gelen degeri User.Identity.Name propertysinden elde edebiliriz.
+        NameClaimType = ClaimTypes.Name //JWT üzerinde Name claimne karsılık gelen degeri User.Identity.Name propertysinden elde edebiliriz.
     };
 
 });

@@ -22,6 +22,20 @@ namespace ETicaretAPI.Persistence.Contexts
         public DbSet<Basket> Baskets { get; set; }
         public DbSet<BasketItem> BasketItems { get; set; }
 
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            //order ve basket arasındaki bire bir ilişki
+            builder.Entity<Order>()
+                .HasKey(b => b.Id);
+
+            builder.Entity<Basket>()
+                .HasOne(b => b.Order)
+                .WithOne(o => o.Basket)
+                .HasForeignKey<Order>(b => b.Id);
+
+            base.OnModelCreating(builder); //IdentityDbContext bu yapıyı kullandığımızdan migration da hata almamak için
+            //efcoredan gelen DbContext yapısını kullanıyor olsaydık bunu yazmamıza gerek yoktu
+        }
         public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             var datas = ChangeTracker.Entries<BaseEntity>();
