@@ -52,11 +52,11 @@ namespace ETicaretAPI.Persistence
             services.AddScoped<IProductImageFileReadRepository, ProuductImageFileReadRepository>();
             services.AddScoped<IProductImageFileWriteRepository, ProductImageFileWriteRepository>();
 
+            services.AddScoped<IBasketService, BasketService>();
             services.AddScoped<IBasketReadRepository, BasketReadRepository>();
             services.AddScoped<IBasketWriteRepository, BasketWriteRepository>();
             services.AddScoped<IBasketItemReadRepository, BasketItemReadRepository>();
             services.AddScoped<IBasketItemWriteRepository, BasketItemWriteRepository>();
-            services.AddScoped<IBasketService, BasketService>();
 
 
             services.AddScoped<IAuthService,AuthService>();

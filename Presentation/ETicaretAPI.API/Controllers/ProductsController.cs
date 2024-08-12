@@ -15,7 +15,7 @@ using ETicaretAPI.Application.Features.Commands.ChangeShowCase;
 namespace ETicaretAPI.API.Controllers
 {
     [Route("api/[controller]")]
-    [ApiController] 
+    [ApiController]
     public class ProductsController : ControllerBase
     {
         readonly IMediator _mediator;       
