@@ -4,7 +4,6 @@ using ETicaretAPI.Application.Features.Commands.BasketCommand.UpdateQuantity;
 using ETicaretAPI.Application.Features.Queries.BasketQuery.GetBasketItems;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ETicaretAPI.API.Controllers

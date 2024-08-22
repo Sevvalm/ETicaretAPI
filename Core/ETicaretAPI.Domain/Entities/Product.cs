@@ -9,7 +9,7 @@ namespace ETicaretAPI.Domain.Entities
         public float Price { get; set; }
 
         //relations
-        public ICollection<Order> Orders { get; set; }
+       // public ICollection<Order> Orders { get; set; }
         public ICollection<ProductImageFile> ProductImageFiles { get; set; }
         public ICollection<BasketItem> BasketItems { get; set; }
     }
