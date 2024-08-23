@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ETicaretAPI.Application.Features.Queries.OrderQuery
+namespace ETicaretAPI.Application.Features.Queries.OrderQuery.GetAllOrders
 {
     public class GetAllOrdersQueryHandler : IRequestHandler<GetAllOrdersQueryRequest, GetAllOrdersQueryResponse>
     {
@@ -19,9 +19,10 @@ namespace ETicaretAPI.Application.Features.Queries.OrderQuery
 
         public async Task<GetAllOrdersQueryResponse> Handle(GetAllOrdersQueryRequest request, CancellationToken cancellationToken)
         {
-            var data = await _orderService.GetAllOrdersAsync(request.Page,request.Size);
+            var data = await _orderService.GetAllOrdersAsync(request.Page, request.Size);
 
-            return new(){
+            return new()
+            {
                 TotalOrderCount = data.TotalOrderCount,
                 Orders = data.Orders
             };

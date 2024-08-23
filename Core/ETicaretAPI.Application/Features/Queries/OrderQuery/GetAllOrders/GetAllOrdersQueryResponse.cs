@@ -1,4 +1,4 @@
-﻿namespace ETicaretAPI.Application.Features.Queries.OrderQuery
+﻿namespace ETicaretAPI.Application.Features.Queries.OrderQuery.GetAllOrders
 {
     public class GetAllOrdersQueryResponse
     {

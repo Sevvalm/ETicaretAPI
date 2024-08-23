@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ETicaretAPI.Application.Features.Queries.OrderQuery
+namespace ETicaretAPI.Application.Features.Queries.OrderQuery.GetAllOrders
 {
     public class GetAllOrdersQueryRequest : IRequest<GetAllOrdersQueryResponse>
     {
