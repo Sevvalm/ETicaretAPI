@@ -7,6 +7,8 @@ using ETicaretAPI.Application.Abstraction.Storage;
 using ETicaretAPI.Infrastructure.Services.Storage;
 using ETicaretAPI.Infrastructure.Services.Storage.Azure;
 using ETicaretAPI.Infrastructure.Services.Storage.Local;
+using ETicaretAPI.Application.Abstraction.Services.Configuration;
+using ETicaretAPI.Infrastructure.Services.Configuration;
 
 namespace ETicaretAPI.Infrastructure
 {
@@ -16,6 +18,7 @@ namespace ETicaretAPI.Infrastructure
         {
             serviceCollection.AddScoped<IStorageService, StorageService>();
             serviceCollection.AddScoped<ITokenHandler, TokenHandler>();
+            serviceCollection.AddScoped<IApplicationService, ApplicationService>();
         }
         public static void AddStorage<T>(this IServiceCollection serviceCollection) where T : Storage, IStorage
         {
